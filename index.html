@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anik Developer | Multi-Tool Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8a4af3;
+            --primary-light: #a36ef5;
+            --secondary: #0f0c1d;
+            --accent: #00d8ff;
+            --text: #f0f0f0;
+            --text-secondary: #b0b0b0;
+            --card-bg: #161229;
+            --card-border: #2a2540;
+            --image-tool: #ff6b6b;
+            --pdf-tool: #4dabf7;
+            --text-tool: #51cf66;
+            --dev-tool: #fcc419;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--secondary);
+            color: var(--text);
+            overflow-x: hidden;
+            background: radial-gradient(circle at top right, #1a1630 0%, #0f0c1d 40%);
+        }
+
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            background: rgba(15, 12, 29, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(42, 37, 64, 0.5);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .logo i {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary-light);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(138, 74, 243, 0.4);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: 2px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(138, 74, 243, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            padding-top: 6rem;
+            position: relative;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #fff, var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .tool-categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .tool-category {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 1.5rem;
+            min-width: 160px;
+            transition: transform 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .tool-category:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .tool-category i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tool-category.image i { color: var(--image-tool); }
+        .tool-category.pdf i { color: var(--pdf-tool); }
+        .tool-category.text i { color: var(--text-tool); }
+        .tool-category.dev i { color: var(--dev-tool); }
+
+        /* Tools Section */
+        .tools {
+            padding: 6rem 5%;
+            background: rgba(10, 8, 20, 0.5);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-title p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .tool-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(138, 74, 243, 0.2);
+        }
+
+        .tool-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .tool-card.image .tool-icon { background: rgba(255, 107, 107, 0.1); color: var(--image-tool); }
+        .tool-card.pdf .tool-icon { background: rgba(77, 171, 247, 0.1); color: var(--pdf-tool); }
+        .tool-card.text .tool-icon { background: rgba(81, 207, 102, 0.1); color: var(--text-tool); }
+        .tool-card.dev .tool-icon { background: rgba(252, 196, 25, 0.1); color: var(--dev-tool); }
+
+        .tool-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tool-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .tool-card .btn {
+            padding: 0.5rem 1.2rem;
+            font-size: 0.85rem;
+        }
+
+        .tool-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+        }
+
+        .tool-card.image::after { background: var(--image-tool); }
+        .tool-card.pdf::after { background: var(--pdf-tool); }
+        .tool-card.text::after { background: var(--text-tool); }
+        .tool-card.dev::after { background: var(--dev-tool); }
+
+        /* Stats Section */
+        .stats {
+            padding: 4rem 5%;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 3rem;
+            background: rgba(15, 12, 29, 0.7);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 6rem 5%;
+            text-align: center;
+            background: linear-gradient(135deg, #1a1630 0%, #0f0c1d 100%);
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 5% 2rem;
+            background: #0a0814;
+            border-top: 1px solid var(--card-border);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--primary-light);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            color: var(--text);
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem 5%;
+            }
+            
+            nav ul {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .header-buttons {
+                margin-top: 0.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .tool-categories {
+                gap: 1rem;
+            }
+            
+            .stat-item {
+                flex: 1 1 40%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-tools"></i>
+            <span>Anik Developer</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#image-tools">Image Tools</a></li>
+                <li><a href="#pdf-tools">PDF Tools</a></li>
+                <li><a href="#text-tools">Text Tools</a></li>
+                <li><a href="#dev-tools">Dev Tools</a></li>
+            </ul>
+        </nav>
+        <div class="header-buttons">
+            <button class="btn btn-outline">Sign In</button>
+            <button class="btn btn-primary">Get Started</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Your All-in-One Developer Toolkit</h1>
+            <p>Anik Developer provides a comprehensive suite of tools for developers, designers, and content creators. Simplify your workflow with our powerful online utilities.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary">Start Free Trial</button>
+                <button class="btn btn-outline">Explore Tools</button>
+            </div>
+            
+            <div class="tool-categories">
+                <div class="tool-category image">
+                    <i class="fas fa-image"></i>
+                    <h3>Image Tools</h3>
+                </div>
+                <div class="tool-category pdf">
+                    <i class="fas fa-file-pdf"></i>
+                    <h3>PDF Tools</h3>
+                </div>
+                <div class="tool-category text">
+                    <i class="fas fa-font"></i>
+                    <h3>Text Tools</h3>
+                </div>
+                <div class="tool-category dev">
+                    <i class="fas fa-code"></i>
+                    <h3>Dev Tools</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Tools Section -->
+    <section id="image-tools" class="tools">
+        <div class="section-title">
+            <h2>Image Processing Tools</h2>
+            <p>Transform, optimize, and enhance your images with our powerful tools</p>
+        </div>
+        <div class="tool-grid">
+            <div class="tool-card image">
+                <div class="tool-icon">
+                    <i class="fas fa-compress-arrows-alt"></i>
+                </div>
+                <h3>Image Compressor</h3>
+                <p>Reduce image file size without losing quality. Supports JPG, PNG, and WebP formats.</p>
+                <button class="btn btn-outline">Use Tool</button>
+            </div>
+            <div class="tool-card image">
+                <div class="tool-icon">
+                    <i class="fas fa-crop-alt"></i>
+                </div>
+                <h3>Image Cropper</h3>
+                <p>Crop and resize images to exact dimensions. Maintain aspect ratio or customize freely.</p>
+                <button class="btn btn-outline">Use Tool</button>
+            </div>
+            <div class="tool-card image">
+                <div class="tool-icon">
+                    <i class="fas fa-magic"></i>
+                </div>
+                <h3>Image Enhancer</h3>
+                <p>Automatically enhance image quality, adjust brightness, contrast, and saturation.</p>
+                <button class="btn btn-outline">Use Tool</button>
+            </div>
+            <div class="tool-card image">
+                <div class="tool-icon">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <h3>Format Converter</h3>
+                <p>Convert images between different formats (JPG, PNG, GIF, WebP, SVG).</p>
+                <button class="btn btn-outline">Use Tool</button>
+            </div>
+            <div class="tool-card image">
+                <div class="tool-icon">
+                    <i class="fas fa-object-group"></i>
+                </div>
+                <h3>Background Remover</h3>
+                <p>Remove backgrounds from images automatically with AI-powered technology.</p>
+                <button class="btn btn-outline">Use Tool</button>
+            </div>
+            <div class="tool-card image">
+                <div class="tool-icon">
+                    <i class="fas fa-water"></i>
+                </div>
+                <h3>Watermark Tool</h3>
+                <p>Add text or image watermarks to protect your photos. Customize opacity and position.</p>
+                <button class="btn btn-outline">Use Tool</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PDF Tools Section -->
+    <section id="pdf-tools" class="tools">
+        <div class="section-title">
+            <h2>PDF Management Tools</h2>
+            <p>Manipulate, convert, and secure your PDF documents with ease</p>
+        </div>
+        <div class="tool-grid">
+            <div class="tool-card pdf">
+                <div class="tool-icon">
+                    <i class="fas fa-file-contract"></i>
+                </div>
+                <h3>PDF Merger</h3>
+                <p>Combine multiple PDF files into a single document. Rearrange pages as needed.</p>
+                <button class="btn btn-outline">Use Tool</button>
+            </div>
+            <div class="tool-card pdf">
+                <div class="tool-icon">
+                    <i class="fas fa-cut"></i>
+                </div>
+                <h3>PDF Splitter</h3>
+                <p>Split PDF documents into separate files. Extract specific pages or ranges.</p>
+                <button class="btn btn-outline">Use Tool</button>
+            </div>
+            <div class="tool-card pdf">
+                <div class="tool-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h3>PDF Protector</h3>
+                <p>Add password protection to your PDF files. Set permissions for editing and printing.</p>
+                <button class="btn btn-outline">Use Tool</button>
+            </div>
+            <div class="tool-card pdf">
+                <div class="tool-icon">
+                    <i class="fas fa-unlock"></i>
+                </div>
+                <h3>PDF Unlocker</h3>
+                <p>Remove password protection from PDF files (with owner permission).</p>
+                <button class="btn btn-outline">Use Tool</button>
+            </div>
+            <div class="tool-card pdf">
+                <div class="tool-icon">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <h3>PDF Converter</h3>
+                <p>Convert PDFs to Word, Excel, PowerPoint, JPG, and other formats.</p>
+                <button class="btn btn-outline">Use Tool</button>
+            </div>
+            <div class="tool-card pdf">
+                <div class="tool-icon">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <h3>PDF Editor</h3>
+                <p>Edit text and images in PDF documents. Add annotations, signatures, and forms.</p>
+                <button class="btn btn-outline">Use Tool</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Text Tools Section -->
+    <section id="text-tools" class="tools">
+        <div class="section-title">
+            <h2>Text Processing Tools</h2>
+            <p>Transform and analyze text with our powerful utilities</p>
+        </div>
+        <div class="tool-grid">
+            <div class="tool-card text">
+                <div class="tool-icon">
+                    <i class="fas fa-text-height"></i>
+                </div>
+                <h3>Case Converter</h3>
+                <p>Convert text between uppercase, lowercase, title case, and sentence case.</p>
+                <button class="btn btn-outline">Use Tool</button>
+            </div>
+            <div class="tool-card text">
+                <div class="tool-icon">
+                    <i class="fas fa-font"></i>
+                </div>
+                <h3>Font Generator</h3>
+                <p>Create stylish text with various fonts for social media and websites.</p>
+                <button class="btn btn-outline">Use Tool</button>
+            </div>
+            <div class="tool-card text">
+                <div class="tool-icon">
+                    <i class="fas fa-hashtag"></i>
+                </div>
+                <h3>Word Counter</h3>
+                <p>Count words, characters, sentences, and paragraphs. Calculate reading time.</p>
+                <button class="btn btn-outline">Use Tool</button>
+            </div>
+            <div class="tool-card text">
+                <div class="tool-icon">
+                    <i class="fas fa-language"></i>
+                </div>
+                <h3>Language Translator</h3>
+                <p>Translate text between 100+ languages with high accuracy.</p>
+                <button class="btn btn-outline">Use Tool</button>
+            </div>
+            <div class="tool-card text">
+                <div class="tool-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>Code Formatter</h3>
+                <p>Format and beautify code in multiple programming languages.</p>
+                <button class="btn btn-outline">Use Tool</button>
+            </div>
+            <div class="tool-card text">
+                <div class="tool-icon">
+                    <i class="fas fa-key"></i>
+                </div>
+                <h3>Password Generator</h3>
+                <p>Create strong, secure passwords with customizable options.</p>
+                <button class="btn btn-outline">Use Tool</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Developer Tools Section -->
+    <section id="dev-tools" class="tools">
+        <div class="section-title">
+            <h2>Developer Utilities</h2>
+            <p>Essential tools for developers to streamline their workflow</p>
+        </div>
+        <div class="tool-grid">
+            <div class="tool-card dev">
+                <div class="tool-icon">
+                    <i class="fas fa-arrows-alt-h"></i>
+                </div>
+                <h3>API Tester</h3>
+                <p>Test REST APIs with full support for all HTTP methods and authentication.</p>
+                <button class="btn btn-outline">Use Tool</button>
+            </div>
+            <div class="tool-card dev">
+                <div class="tool-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3>SQL Formatter</h3>
+                <p>Format SQL queries for better readability and standardization.</p>
+                <button class="btn btn-outline">Use Tool</button>
+            </div>
+            <div class="tool-card dev">
+                <div class="tool-icon">
+                    <i class="fas fa-cube"></i>
+                </div>
+                <h3>JSON Tools</h3>
+                <p>Validate, format, minify, and convert JSON data with ease.</p>
+                <button class="btn btn-outline">Use Tool</button>
+            </div>
+            <div class="tool-card dev">
+                <div class="tool-icon">
+                    <i class="fas fa-terminal"></i>
+                </div>
+                <h3>Regex Tester</h3>
+                <p>Test regular expressions with real-time matching and explanations.</p>
+                <button class="btn btn-outline">Use Tool</button>
+            </div>
+            <div class="tool-card dev">
+                <div class="tool-icon">
+                    <i class="fas fa-table"></i>
+                </div>
+                <h3>Data Converter</h3>
+                <p>Convert between JSON, XML, CSV, and other data formats.</p>
+                <button class="btn btn-outline">Use Tool</button>
+            </div>
+            <div class="tool-card dev">
+                <div class="tool-icon">
+                    <i class="fas fa-qrcode"></i>
+                </div>
+                <h3>QR Generator</h3>
+                <p>Create customizable QR codes for URLs, text, contact info, and more.</p>
+                <button class="btn btn-outline">Use Tool</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stat-item">
+            <div class="stat-number">50+</div>
+            <div class="stat-label">Tools Available</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">500K+</div>
+            <div class="stat-label">Monthly Users</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">99.9%</div>
+            <div class="stat-label">Uptime</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Support</div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2>Ready to Boost Your Productivity?</h2>
+        <p>Join thousands of developers and creators using Anik Developer to streamline their workflow. No credit card required.</p>
+        <div class="cta-buttons">
+            <button class="btn btn-primary">Get Started for Free</button>
+            <button class="btn btn-outline">View All Tools</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo">
+                    <i class="fas fa-tools"></i>
+                    <span>Anik Developer</span>
+                </div>
+                <p style="color: var(--text-secondary); margin-top: 1rem; line-height: 1.6;">The ultimate toolkit for developers, designers, and content creators.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Tools</h3>
+                <ul>
+                    <li><a href="#image-tools">Image Tools</a></li>
+                    <li><a href="#pdf-tools">PDF Tools</a></li>
+                    <li><a href="#text-tools">Text Tools</a></li>
+                    <li><a href="#dev-tools">Dev Tools</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">Tutorials</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">API</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Anik Developer. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Tool category hover effect
+        const toolCategories = document.querySelectorAll('.tool-category');
+        toolCategories.forEach(category => {
+            category.addEventListener('mouseenter', () => {
+                toolCategories.forEach(other => {
+                    if (other !== category) {
+                        other.style.opacity = '0.6';
+                    }
+                });
+            });
+            
+            category.addEventListener('mouseleave', () => {
+                toolCategories.forEach(other => {
+                    other.style.opacity = '1';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
